@@ -66,12 +66,12 @@
   </div>
   <script>
     const PREFIX = "oa_uz_live_2026/";
-    const ICE = { iceServers: [{ urls: "stun:https://google.com" }] };
-    const BROKERS = [
-      "wss://https://hivemq.com",
-      "wss://test.mosquitto.org:8081/mqtt",
-      "wss://broker.emqx.io:8084/mqtt"
-    ];
+const ICE = { iceServers: [] };
+const BROKERS = [
+  "wss://broker.emqx.io:8084/mqtt",
+  "wss://test.mosquitto.org:8081/mqtt"
+];
+
     let brokerIdx = 0, client, pc, localStream, peerId, offerData, isVid = true;
     let myId = localStorage.getItem("oa_id") || "";
     let list = JSON.parse(localStorage.getItem("oa_list") || "[]");
