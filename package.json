@@ -1,0 +1,19 @@
+{
+  "name": "oilaviy-aloqa",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "dist": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "uz.oilaviy.aloqa",
+    "productName": "Oilaviy Aloqa",
+    "win": {
+      "target": "portable"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  }
+}
