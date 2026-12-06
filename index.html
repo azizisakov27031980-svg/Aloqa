@@ -9,7 +9,7 @@
     * { box-sizing: border-box; font-family: sans-serif; }
     body { margin: 0; background: #0e1621; color: #fff; display: flex; height: 100vh; overflow: hidden; }
     .sb { width: 320px; background: #17212b; border-right: 1px solid #0e1621; display: flex; flex-direction: column; }
-    .bar { padding: 12px; background: #242f3d; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    .bar { padding: 10px 12px; background: #242f3d; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
     .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #ef4444; margin-right: 6px; }
     .dot.on { background: #22c55e; }
     .top { padding: 10px; display: flex; gap: 8px; }
@@ -20,16 +20,20 @@
     .list { flex: 1; overflow-y: auto; }
     .item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; cursor: pointer; border-bottom: 1px solid #0e1621; }
     .item:hover, .item.act { background: #2b5278; }
-    .av { width: 40px; height: 40px; border-radius: 50%; background: #3b82f6; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; flex-shrink: 0; }
+    .av { width: 40px; height: 40px; border-radius: 50%; background: #3b82f6; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; flex-shrink: 0; overflow: hidden; }
+    .av img { width: 100%; height: 100%; object-fit: cover; }
     .main { flex: 1; display: flex; flex-direction: column; background: #0e1621; }
     .mh { padding: 10px 15px; background: #17212b; display: flex; justify-content: space-between; align-items: center; visibility: hidden; border-bottom: 1px solid #0e1621; }
     .msgs { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
     .m { padding: 8px 13px; border-radius: 14px; max-width: 75%; font-size: 14px; word-break: break-word; }
     .m.me { background: #2b5278; align-self: flex-end; border-bottom-right-radius: 2px; }
     .m.th { background: #182533; align-self: flex-start; border-bottom-left-radius: 2px; }
-    .ib { padding: 10px; background: #17212b; display: flex; gap: 8px; visibility: hidden; }
+    .m img { max-width: 100%; max-height: 240px; border-radius: 10px; display: block; margin-top: 4px; }
+    .m a { color: #6ab2f2; text-decoration: underline; font-weight: bold; }
+    .ib { padding: 10px; background: #17212b; display: flex; gap: 8px; align-items: center; visibility: hidden; }
     .md { position: fixed; inset: 0; background: rgba(14, 22, 33, 0.96); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 99; }
     .md.show { display: flex; }
+    .pbox { background: #17212b; padding: 20px; border-radius: 16px; width: 90%; max-width: 340px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
     #ca { text-align: center; margin-bottom: 30px; }
     #rv { width: 100%; height: 100%; object-fit: cover; }
     #lv { position: absolute; bottom: 90px; right: 15px; width: 100px; height: 140px; border-radius: 10px; object-fit: cover; display: none; border: 2px solid #6ab2f2; }
@@ -42,7 +46,10 @@
   <div class="sb">
     <div class="bar">
       <div><span class="dot" id="dt"></span><span id="st">Ulanmoqda...</span></div>
-      <div onclick="cp()" style="color:#6ab2f2;cursor:pointer;">ID: <b id="id">...</b></div>
+      <div onclick="openProf()" style="display:flex;align-items:center;gap:6px;cursor:pointer;color:#6ab2f2;">
+        <div class="av" id="myAv" style="width:28px;height:28px;font-size:12px;">M</div>
+        <span>Profil (<b id="id">...</b>)</span>
+      </div>
     </div>
     <div class="top">
       <input id="q" placeholder="Qidirish" oninput="dr()" />
@@ -50,7 +57,7 @@
     </div>
     <div class="af" id="af">
       <input id="nn" placeholder="Ismi (masalan: Ona)" />
-      <input id="ni" type="number" placeholder="ID (6 raqam)" />
+      <input id="ni" placeholder="ID (masalan: 628190)" />
       <button class="btn" onclick="ad()">Saqlash</button>
     </div>
     <div class="list" id="ls"></div>
@@ -69,18 +76,32 @@
     </div>
     <div class="msgs" id="ma"></div>
     <div class="ib" id="ib">
+      <button class="btn" style="padding:8px 12px;" onclick="document.getElementById('fi').click()">+</button>
+      <input type="file" id="fi" style="display:none;" onchange="sendFile(this)" />
       <input id="mi" placeholder="Xabar..." onkeypress="if(event.key==='Enter')sm()" />
       <button class="btn" onclick="sm()">&gt;</button>
+    </div>
+  </div>
+
+  <div class="md" id="pm">
+    <div class="pbox">
+      <h3 style="margin:0;color:#6ab2f2;">Mening Profilim</h3>
+      <div class="av" id="prAv" style="width:72px;height:72px;margin:0 auto;font-size:26px;cursor:pointer;" onclick="document.getElementById('pi').click()">M</div>
+      <button class="btn" style="background:#242f3d;" onclick="document.getElementById('pi').click()">Rasm tanlash</button>
+      <input type="file" id="pi" accept="image/*" style="display:none;" onchange="pickAv(this)" />
+      <input id="pn" placeholder="Ismingiz (masalan: Azizbek)" />
+      <input id="pid" placeholder="ID kodingiz (masalan: 602512)" />
+      <div style="display:flex;gap:8px;">
+        <button class="btn" style="flex:1;background:#00c853;" onclick="saveProf()">Saqlash</button>
+        <button class="btn" style="flex:1;background:#ef4444;" onclick="document.getElementById('pm').classList.remove('show')">Yopish</button>
+      </div>
     </div>
   </div>
 
   <div class="md" id="md">
     <video id="rv" autoplay playsinline></video>
     <video id="lv" autoplay muted playsinline></video>
-    <div id="ca">
-      <h2 id="ct" style="margin:0 0 8px;"></h2>
-      <div id="cs" style="color:#8ea8c3;"></div>
-    </div>
+    <div id="ca"><h2 id="ct" style="margin:0 0 8px;"></h2><div id="cs" style="color:#8ea8c3;"></div></div>
     <div class="cb">
       <button class="cc" id="ab" style="background:#00c853;display:none;" onclick="an()">Javob</button>
       <button class="cc" id="mb" style="background:#242f3d;" onclick="tm()">Mik</button>
@@ -89,17 +110,74 @@
     </div>
   </div>
   <script>
+    var APP_V = "3.0";
     var id = localStorage.getItem('oila_id');
-    if (!id) {
-      id = String(Math.floor(100000 + Math.random() * 900000));
-      localStorage.setItem('oila_id', id);
-    }
-    document.getElementById('id').innerText = id;
+    if (!id) { id = String(Math.floor(100000 + Math.random() * 900000)); localStorage.setItem('oila_id', id); }
+    var myName = localStorage.getItem('oila_name') || 'Men';
+    var myAv = localStorage.getItem('oila_av') || '';
+    var tempAv = myAv;
 
     var l = JSON.parse(localStorage.getItem('oila_l') || '[]');
     var h = JSON.parse(localStorage.getItem('oila_h') || '{}');
-    var c = -1, pc = null, ls = null, vo = false, mo = true, rg = null, remId = '', offSdp = null;
+    var c = -1, pc = null, ls = null, vo = false, mo = true, rg = null, remId = '', offSdp = null, es = null;
     var srv = 'https://' + 'ntfy.sh/oila_uz_';
+
+    setInterval(function() {
+      fetch(location.pathname + '?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.text(); }).then(function(t) {
+        var m = t.match(/var APP_V = "([^"]+)"/);
+        if (m && m[1] !== APP_V) location.reload(true);
+      }).catch(function() {});
+    }, 30000);
+
+    function updTop() {
+      document.getElementById('id').innerText = id;
+      var el = document.getElementById('myAv');
+      el.innerHTML = myAv ? '<img src="' + myAv + '">' : myName[0].toUpperCase();
+    }
+    updTop();
+
+    function openProf() {
+      tempAv = myAv;
+      document.getElementById('pn').value = myName;
+      document.getElementById('pid').value = id;
+      document.getElementById('prAv').innerHTML = myAv ? '<img src="' + myAv + '">' : myName[0].toUpperCase();
+      document.getElementById('pm').classList.add('show');
+    }
+
+    function pickAv(inp) {
+      var f = inp.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function(e) {
+        var img = new Image();
+        img.onload = function() {
+          var cv = document.createElement('canvas');
+          cv.width = 120; cv.height = 120;
+          cv.getContext('2d').drawImage(img, 0, 0, 120, 120);
+          tempAv = cv.toDataURL('image/jpeg', 0.7);
+          document.getElementById('prAv').innerHTML = '<img src="' + tempAv + '">';
+        };
+        img.src = e.target.result;
+      };
+      r.readAsDataURL(f);
+    }
+
+    function saveProf() {
+      var nn = document.getElementById('pn').value.trim();
+      var nid = document.getElementById('pid').value.trim();
+      if (!nid) return alert('ID kiriting!');
+      var idChanged = (nid !== id);
+      myName = nn || 'Men';
+      id = nid;
+      myAv = tempAv;
+      localStorage.setItem('oila_name', myName);
+      localStorage.setItem('oila_id', id);
+      localStorage.setItem('oila_av', myAv);
+      updTop();
+      document.getElementById('pm').classList.remove('show');
+      if (idChanged) listen();
+      for (var i = 0; i < l.length; i++) sendSig(l[i].i, { tp: 'prof', nm: myName, av: myAv });
+    }
 
     function dr() {
       var listEl = document.getElementById('ls');
@@ -107,7 +185,8 @@
       listEl.innerHTML = '';
       for (var i = 0; i < l.length; i++) {
         if (l[i].n.toLowerCase().indexOf(query) !== -1) {
-          listEl.innerHTML += '<div class="item' + (i === c ? ' act' : '') + '" onclick="op(' + i + ')"><div class="av">' + l[i].n[0].toUpperCase() + '</div><div><b>' + l[i].n + '</b><div style="font-size:12px;color:#8ea8c3">ID: ' + l[i].i + '</div></div></div>';
+          var avHtml = l[i].av ? '<img src="' + l[i].av + '">' : l[i].n[0].toUpperCase();
+          listEl.innerHTML += '<div class="item' + (i === c ? ' act' : '') + '" onclick="op(' + i + ')"><div class="av">' + avHtml + '</div><div><b>' + l[i].n + '</b><div style="font-size:12px;color:#8ea8c3">ID: ' + l[i].i + '</div></div></div>';
         }
       }
     }
@@ -117,13 +196,12 @@
       var nVal = document.getElementById('nn').value.trim();
       var iVal = document.getElementById('ni').value.trim();
       if (nVal && iVal) {
-        l.push({ n: nVal, i: iVal });
+        l.push({ n: nVal, i: iVal, av: '' });
         localStorage.setItem('oila_l', JSON.stringify(l));
-        document.getElementById('nn').value = '';
-        document.getElementById('ni').value = '';
+        document.getElementById('nn').value = ''; document.getElementById('ni').value = '';
         document.getElementById('af').classList.remove('show');
-        dr();
-        op(l.length - 1);
+        sendSig(iVal, { tp: 'prof', nm: myName, av: myAv });
+        dr(); op(l.length - 1);
       }
     }
 
@@ -133,24 +211,20 @@
       document.getElementById('mh').style.visibility = 'visible';
       document.getElementById('ib').style.visibility = 'visible';
       document.getElementById('an').innerText = l[i].n + ' (' + l[i].i + ')';
-      dr();
-      dm();
+      dr(); dm();
     }
 
     function dl() {
-      l.splice(c, 1);
-      localStorage.setItem('oila_l', JSON.stringify(l));
-      c = -1;
+      l.splice(c, 1); localStorage.setItem('oila_l', JSON.stringify(l)); c = -1;
       document.getElementById('mh').style.visibility = 'hidden';
       document.getElementById('ib').style.visibility = 'hidden';
-      document.getElementById('ma').innerHTML = '';
-      dr();
+      document.getElementById('ma').innerHTML = ''; dr();
     }
-
     function sv(k, t, s) {
       if (!h[k]) h[k] = [];
       h[k].push({ t: t, s: s });
-      localStorage.setItem('oila_h', JSON.stringify(h));
+      if (h[k].length > 60) h[k].shift();
+      try { localStorage.setItem('oila_h', JSON.stringify(h)); } catch (e) {}
       if (c >= 0 && l[c].i === k) dm();
     }
 
@@ -158,9 +232,7 @@
       var ma = document.getElementById('ma');
       ma.innerHTML = '';
       var arr = h[l[c].i] || [];
-      for (var i = 0; i < arr.length; i++) {
-        ma.innerHTML += '<div class="m ' + arr[i].s + '">' + arr[i].t + '</div>';
-      }
+      for (var i = 0; i < arr.length; i++) ma.innerHTML += '<div class="m ' + arr[i].s + '">' + arr[i].t + '</div>';
       ma.scrollTop = ma.scrollHeight;
     }
 
@@ -173,73 +245,63 @@
       }
     }
 
-    function cp() {
-      navigator.clipboard.writeText(id);
-      alert('Sizning ID kodingiz: ' + id);
+    function sendFile(inp) {
+      var f = inp.files[0];
+      if (!f || c < 0) return;
+      if (f.size > 3000000) return alert('Fayl hajmi 3 MB dan kichik bolsin!');
+      var r = new FileReader();
+      r.onload = function(e) {
+        var html = f.type.startsWith('image/')
+          ? '<b>' + f.name + '</b><img src="' + e.target.result + '">'
+          : '<a href="' + e.target.result + '" download="' + f.name + '">Fayl: ' + f.name + '</a>';
+        sendSig(l[c].i, { tp: 'msg', tx: html });
+        sv(l[c].i, html, 'me');
+      };
+      r.readAsDataURL(f);
+      inp.value = '';
     }
 
     function bp(f) {
       try {
         var x = new (window.AudioContext || window.webkitAudioContext)();
-        var o = x.createOscillator();
-        o.frequency.value = f;
-        o.connect(x.destination);
-        o.start();
+        var o = x.createOscillator(); o.frequency.value = f; o.connect(x.destination); o.start();
         setTimeout(function() { o.stop(); }, 300);
       } catch (e) {}
     }
+    function sr(v) { clearInterval(rg); rg = setInterval(function() { bp(v ? 650 : 425); }, v ? 1000 : 2000); }
+    function sendSig(to, obj) { obj.f = id; fetch(srv + to, { method: 'POST', body: JSON.stringify(obj) }); }
 
-    function sr(v) {
-      clearInterval(rg);
-      rg = setInterval(function() { bp(v ? 650 : 425); }, v ? 1000 : 2000);
-    }
-
-    function sendSig(to, obj) {
-      obj.f = id;
-      fetch(srv + to, { method: 'POST', body: JSON.stringify(obj) });
-    }
     function listen() {
-      var es = new EventSource(srv + id + '/sse');
-      es.onopen = function() {
-        document.getElementById('dt').classList.add('on');
-        document.getElementById('st').innerText = 'Onlayn';
-      };
-      es.onerror = function() {
-        document.getElementById('dt').classList.remove('on');
-        document.getElementById('st').innerText = 'Qayta ulanmoqda...';
-      };
+      if (es) es.close();
+      es = new EventSource(srv + id + '/sse');
+      es.onopen = function() { document.getElementById('dt').classList.add('on'); document.getElementById('st').innerText = 'Onlayn'; };
+      es.onerror = function() { document.getElementById('dt').classList.remove('on'); document.getElementById('st').innerText = 'Qayta ulanmoqda...'; };
       es.onmessage = function(e) {
         try {
           var m = JSON.parse(e.data);
           if (!m.message) return;
           var d = JSON.parse(m.message);
-          var u = l.find(function(a) { return a.i === d.f; });
-          if (!u) return;
-          if (d.tp === 'msg') {
-            sv(d.f, d.tx, 'th');
-            bp(800);
+          var idx = l.findIndex(function(a) { return a.i === d.f; });
+          if (idx === -1) return;
+          if (d.tp === 'prof') {
+            if (d.nm) l[idx].n = d.nm;
+            if (d.av) l[idx].av = d.av;
+            localStorage.setItem('oila_l', JSON.stringify(l));
+            dr();
+            if (c === idx) document.getElementById('an').innerText = l[idx].n + ' (' + l[idx].i + ')';
           }
+          if (d.tp === 'msg') { sv(d.f, d.tx, 'th'); bp(800); }
           if (d.tp === 'offer') {
-            remId = d.f;
-            offSdp = d.sdp;
-            document.getElementById('ct').innerText = u.n;
+            remId = d.f; offSdp = d.sdp;
+            document.getElementById('ct').innerText = l[idx].n;
             document.getElementById('cs').innerText = 'Kiruvchi qongiroq...';
             document.getElementById('ab').style.display = 'block';
             document.getElementById('md').classList.add('show');
-            sv(remId, 'Kiruvchi qongiroq', 'th');
-            sr(1);
+            sv(remId, 'Kiruvchi qongiroq', 'th'); sr(1);
           }
-          if (d.tp === 'answer' && pc) {
-            clearInterval(rg);
-            document.getElementById('cs').innerText = 'Aloqada';
-            pc.setRemoteDescription(new RTCSessionDescription(d.sdp));
-          }
-          if (d.tp === 'cand' && pc) {
-            pc.addIceCandidate(new RTCIceCandidate(d.c));
-          }
-          if (d.tp === 'end') {
-            en(true);
-          }
+          if (d.tp === 'answer' && pc) { clearInterval(rg); document.getElementById('cs').innerText = 'Aloqada'; pc.setRemoteDescription(new RTCSessionDescription(d.sdp)); }
+          if (d.tp === 'cand' && pc) pc.addIceCandidate(new RTCIceCandidate(d.c));
+          if (d.tp === 'end') en(true);
         } catch (x) {}
       };
     }
@@ -247,49 +309,26 @@
     function mkPc(to) {
       pc = new RTCPeerConnection({ iceServers: [] });
       ls.getTracks().forEach(function(t) { pc.addTrack(t, ls); });
-      pc.onicecandidate = function(e) {
-        if (e.candidate) sendSig(to, { tp: 'cand', c: e.candidate });
-      };
-      pc.ontrack = function(e) {
-        document.getElementById('rv').srcObject = e.streams[0];
-        if (e.streams[0].getVideoTracks().length > 0) {
-          document.getElementById('ca').style.display = 'none';
-        }
-      };
+      pc.onicecandidate = function(e) { if (e.candidate) sendSig(to, { tp: 'cand', c: e.candidate }); };
+      pc.ontrack = function(e) { document.getElementById('rv').srcObject = e.streams[0]; if (e.streams[0].getVideoTracks().length > 0) document.getElementById('ca').style.display = 'none'; };
     }
 
     function cl() {
       remId = l[c].i;
       navigator.mediaDevices.getUserMedia({ audio: true, video: false }).then(function(s) {
-        ls = s;
-        document.getElementById('ct').innerText = l[c].n;
-        document.getElementById('cs').innerText = 'Chaqirilmoqda...';
-        document.getElementById('ab').style.display = 'none';
-        document.getElementById('md').classList.add('show');
-        sv(remId, 'Chiquvchi qongiroq', 'me');
-        sr(0);
-        mkPc(remId);
-        pc.createOffer().then(function(o) {
-          return pc.setLocalDescription(o).then(function() {
-            sendSig(remId, { tp: 'offer', sdp: o });
-          });
-        });
+        ls = s; document.getElementById('ct').innerText = l[c].n; document.getElementById('cs').innerText = 'Chaqirilmoqda...';
+        document.getElementById('ab').style.display = 'none'; document.getElementById('md').classList.add('show');
+        sv(remId, 'Chiquvchi qongiroq', 'me'); sr(0); mkPc(remId);
+        pc.createOffer().then(function(o) { return pc.setLocalDescription(o).then(function() { sendSig(remId, { tp: 'offer', sdp: o }); }); });
       }).catch(function() { alert('Mikrofonga ruxsat bering!'); });
     }
 
     function an() {
       clearInterval(rg);
       navigator.mediaDevices.getUserMedia({ audio: true, video: false }).then(function(s) {
-        ls = s;
-        document.getElementById('ab').style.display = 'none';
-        document.getElementById('cs').innerText = 'Aloqada';
-        mkPc(remId);
-        pc.setRemoteDescription(new RTCSessionDescription(offSdp)).then(function() {
-          return pc.createAnswer();
-        }).then(function(a) {
-          return pc.setLocalDescription(a).then(function() {
-            sendSig(remId, { tp: 'answer', sdp: a });
-          });
+        ls = s; document.getElementById('ab').style.display = 'none'; document.getElementById('cs').innerText = 'Aloqada'; mkPc(remId);
+        pc.setRemoteDescription(new RTCSessionDescription(offSdp)).then(function() { return pc.createAnswer(); }).then(function(a) {
+          return pc.setLocalDescription(a).then(function() { sendSig(remId, { tp: 'answer', sdp: a }); });
         });
       }).catch(function() { alert('Mikrofonga ruxsat bering!'); });
     }
@@ -297,46 +336,27 @@
     function tv() {
       if (!vo) {
         navigator.mediaDevices.getUserMedia({ video: true }).then(function(v) {
-          var vt = v.getVideoTracks()[0];
-          ls.addTrack(vt);
-          var lv = document.getElementById('lv');
-          lv.srcObject = ls;
-          lv.style.display = 'block';
-          vo = true;
-          document.getElementById('vb').style.background = '#2b5278';
-          pc.addTrack(vt, ls);
-          pc.createOffer().then(function(o) {
-            return pc.setLocalDescription(o).then(function() {
-              sendSig(remId, { tp: 'offer', sdp: o });
-            });
-          });
+          var vt = v.getVideoTracks()[0]; ls.addTrack(vt);
+          var lv = document.getElementById('lv'); lv.srcObject = ls; lv.style.display = 'block';
+          vo = true; document.getElementById('vb').style.background = '#2b5278'; pc.addTrack(vt, ls);
+          pc.createOffer().then(function(o) { return pc.setLocalDescription(o).then(function() { sendSig(remId, { tp: 'offer', sdp: o }); }); });
         }).catch(function() { alert('Kamera xatosi!'); });
       } else {
         ls.getVideoTracks().forEach(function(t) { t.stop(); ls.removeTrack(t); });
-        document.getElementById('lv').style.display = 'none';
-        vo = false;
-        document.getElementById('vb').style.background = '#242f3d';
+        document.getElementById('lv').style.display = 'none'; vo = false; document.getElementById('vb').style.background = '#242f3d';
       }
     }
 
-    function tm() {
-      mo = !mo;
-      ls.getAudioTracks()[0].enabled = mo;
-      document.getElementById('mb').style.background = mo ? '#242f3d' : '#ff3b30';
-    }
+    function tm() { mo = !mo; ls.getAudioTracks()[0].enabled = mo; document.getElementById('mb').style.background = mo ? '#242f3d' : '#ff3b30'; }
 
     function en(noSig) {
       clearInterval(rg);
       if (!noSig && remId) sendSig(remId, { tp: 'end' });
-      if (pc) pc.close();
-      pc = null;
+      if (pc) pc.close(); pc = null;
       if (ls) ls.getTracks().forEach(function(t) { t.stop(); });
-      document.getElementById('md').classList.remove('show');
-      document.getElementById('rv').srcObject = null;
-      document.getElementById('lv').style.display = 'none';
-      document.getElementById('ca').style.display = 'block';
-      vo = false;
-      remId = '';
+      document.getElementById('md').classList.remove('show'); document.getElementById('rv').srcObject = null;
+      document.getElementById('lv').style.display = 'none'; document.getElementById('ca').style.display = 'block';
+      vo = false; remId = '';
     }
     listen();
   </script>
