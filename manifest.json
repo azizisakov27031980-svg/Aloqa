@@ -1,3 +1,12 @@
+{
+  "name": "Oilaviy Aloqa",
+  "short_name": "Aloqa",
+  "description": "Oilaviy muloqot va aloqa ilovasi",
+  "start_url": "/Aloqa/",
+  "scope": "/Aloqa/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
   "icons": [
     {
       "src": "launchericon-192x192.png",
@@ -10,3 +19,4 @@
       "type": "image/png"
     }
   ]
+}
