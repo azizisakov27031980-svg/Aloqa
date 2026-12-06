@@ -1,51 +1,307 @@
 <!DOCTYPE html>
 <html>
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Oilaviy Aloqa</title>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oilaviy Aloqa</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}body{background:#0e1621;color:#fff;height:100vh;display:flex;overflow:hidden}
-.sb{width:300px;background:#17212b;display:flex;flex-direction:column;border-right:1px solid #000}.bar{padding:10px;background:#131c24;display:flex;justify-content:space-between;font-size:13px}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:red;margin-right:5px}.dot.on{background:#00e676}.top{padding:8px;display:flex;gap:6px}
-.top input{flex:1;background:#242f3d;border:none;color:#fff;padding:8px 12px;border-radius:15px}.btn{background:#2b5278;color:#fff;border:none;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:bold}
-.af{display:none;padding:8px;background:#1f2c3a;flex-direction:column;gap:6px}.af.show{display:flex}.af input{background:#242f3d;border:1px solid #2b5278;color:#fff;padding:7px;border-radius:6px}
-.list{flex:1;overflow-y:auto}.item{padding:10px;display:flex;align-items:center;gap:10px;cursor:pointer}.item:hover,.item.act{background:#2b5278}
-.av{width:40px;height:40px;border-radius:50%;background:#4caf50;display:flex;align-items:center;justify-content:center;font-weight:bold}.main{flex:1;display:flex;flex-direction:column}
-.mh{height:50px;background:#17212b;padding:0 15px;display:flex;align-items:center;justify-content:space-between;visibility:hidden}.msgs{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:8px}
-.m{max-width:70%;padding:8px 12px;border-radius:12px;font-size:14px}.me{align-self:flex-end;background:#2b5278}.th{align-self:flex-start;background:#182533}
-.ib{height:50px;background:#17212b;padding:8px;display:flex;gap:8px;visibility:hidden}.ib input{flex:1;background:transparent;border:none;color:#fff;outline:none}
-.mod{position:fixed;inset:0;background:#0a0f16;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:25px}.mod.show{display:flex}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
+body{background:#0e1621;color:#fff;height:100vh;display:flex;overflow:hidden}
+.sb{width:300px;background:#17212b;display:flex;flex-direction:column;border-right:1px solid #000}
+.bar{padding:10px;background:#131c24;display:flex;justify-content:space-between;font-size:13px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:red;margin-right:5px}
+.dot.on{background:#00e676}
+.top{padding:8px;display:flex;gap:6px}
+.top input{flex:1;background:#242f3d;border:none;color:#fff;padding:8px 12px;border-radius:15px}
+.btn{background:#2b5278;color:#fff;border:none;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:bold}
+.af{display:none;padding:8px;background:#1f2c3a;flex-direction:column;gap:6px}
+.af.show{display:flex}
+.af input{background:#242f3d;border:1px solid #2b5278;color:#fff;padding:7px;border-radius:6px}
+.list{flex:1;overflow-y:auto}
+.item{padding:10px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.item:hover,.item.act{background:#2b5278}
+.av{width:40px;height:40px;border-radius:50%;background:#4caf50;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.main{flex:1;display:flex;flex-direction:column}
+.mh{height:50px;background:#17212b;padding:0 15px;display:flex;align-items:center;justify-content:space-between;visibility:hidden}
+.msgs{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:70%;padding:8px 12px;border-radius:12px;font-size:14px}
+.me{align-self:flex-end;background:#2b5278}
+.th{align-self:flex-start;background:#182533}
+.ib{height:50px;background:#17212b;padding:8px;display:flex;gap:8px;visibility:hidden}
+.ib input{flex:1;background:transparent;border:none;color:#fff;outline:none}
+.mod{position:fixed;inset:0;background:#0a0f16;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:25px}
+.mod.show{display:flex}
 .vb{position:relative;width:100%;max-width:600px;flex:1;margin:15px 0;background:#17212b;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center}
-#rv{width:100%;height:100%;object-fit:cover}#lv{position:absolute;bottom:10px;right:10px;width:100px;height:140px;border-radius:10px;object-fit:cover;display:none}
-.cb{display:flex;gap:15px}.cc{width:58px;height:58px;border-radius:50%;border:none;color:#fff;font-weight:bold;cursor:pointer}
+#rv{width:100%;height:100%;object-fit:cover}
+#lv{position:absolute;bottom:10px;right:10px;width:100px;height:140px;border-radius:10px;object-fit:cover;display:none}
+.cb{display:flex;gap:15px}
+.cc{width:58px;height:58px;border-radius:50%;border:none;color:#fff;font-weight:bold;cursor:pointer}
 @media(max-width:650px){.sb{width:100%}.main{display:none;width:100%}body.op .sb{display:none}body.op .main{display:flex}}
-</style></head><body>
-<div class="sb"><div class="bar"><div><span class="dot" id="dt"></span><span id="st">Ulanmoqda</span></div><div onclick="cp()" style="color:#6ab2f2;cursor:pointer">ID: <b id="id">...</b></div></div>
-<div class="top"><input id="q" placeholder="Qidirish" oninput="dr()"><button class="btn" onclick="af.classList.toggle('show')">+</button></div>
-<div class="af" id="af"><input id="nn" placeholder="Ismi"><input id="ni" type="number" placeholder="ID (6 raqam)"><button class="btn" onclick="ad()">Saqlash</button></div><div class="list" id="ls"></div></div>
-<div class="main"><div class="mh" id="mh"><div><button class="btn" onclick="document.body.classList.remove('op')">&lt;</button> <b id="an"></b></div><div><button class="btn" style="background:#00c853" onclick="cl()">Qongiroq</button> <button class="btn" style="background:#ff3b30" onclick="dl()">X</button></div></div>
-<div class="msgs" id="ma"></div><div class="ib" id="ib"><input id="mi" placeholder="Xabar..." onkeypress="if(event.key==='Enter')sm()"><button class="btn" onclick="sm()">&gt;</button></div></div>
-<div class="mod" id="md"><div style="text-align:center"><h2 id="ct"></h2><p id="cs" style="color:#6ab2f2"></p></div>
-<div class="vb"><div id="ca" style="color:#6ab2f2;font-weight:bold">OVOZLI ALOQA</div><video id="rv" autoplay playsinline></video><video id="lv" autoplay muted playsinline></video></div>
-<div class="cb"><button class="cc" id="vb" style="background:#242f3d" onclick="tv()">Video</button><button class="cc" id="mb" style="background:#242f3d" onclick="tm()">Ovoz</button><button class="cc" id="ab" style="background:#00c853;display:none" onclick="an()">Javob</button><button class="cc" id="ff3b30" style="background:#ff3b30" onclick="en()">Uzish</button></div></div>
+</style>
+</head>
+<body>
+<div class="sb">
+ <div class="bar"><div><span class="dot" id="dt"></span><span id="st">Ulanmoqda...</span></div><div onclick="cp()" style="color:#6ab2f2;cursor:pointer">ID: <b id="id">...</b></div></div>
+ <div class="top"><input id="q" placeholder="Qidirish" oninput="dr()"><button class="btn" onclick="document.getElementById('af').classList.toggle('show')">+</button></div>
+ <div class="af" id="af"><input id="nn" placeholder="Ismi"><input id="ni" type="number" placeholder="ID (6 raqam)"><button class="btn" onclick="ad()">Saqlash</button></div>
+ <div class="list" id="ls"></div>
+</div>
+<div class="main">
+ <div class="mh" id="mh"><div><button class="btn" onclick="document.body.classList.remove('op')">&lt;</button> <b id="an"></b></div><div><button class="btn" style="background:#00c853" onclick="cl()">Qongiroq</button> <button class="btn" style="background:#ff3b30" onclick="dl()">X</button></div></div>
+ <div class="msgs" id="ma"></div>
+ <div class="ib" id="ib"><input id="mi" placeholder="Xabar..." onkeypress="if(event.key==='Enter')sm()"><button class="btn" onclick="sm()">&gt;</button></div>
+</div>
+<div class="mod" id="md">
+ <div style="text-align:center"><h2 id="ct"></h2><p id="cs" style="color:#6ab2f2"></p></div>
+ <div class="vb"><div id="ca" style="color:#6ab2f2;font-weight:bold">OVOZLI ALOQA</div><video id="rv" autoplay playsinline></video><video id="lv" autoplay muted playsinline></video></div>
+ <div class="cb"><button class="cc" id="vb" style="background:#242f3d" onclick="tv()">Video</button><button class="cc" id="mb" style="background:#242f3d" onclick="tm()">Ovoz</button><button class="cc" id="ab" style="background:#00c853;display:none" onclick="an()">Javob</button><button class="cc" style="background:#ff3b30" onclick="en()">Uzish</button></div>
+</div>
 <script>
-var id=localStorage.getItem('i')||Math.floor(1e5+Math.random()*9e5)+'';localStorage.setItem('i',id);document.getElementById('id').innerText=id;
-var l=JSON.parse(localStorage.getItem('l')||'[]'),h=JSON.parse(localStorage.getItem('h')||'{}'),c=-1,pc,ls,vo=0,mo=1,rg,remId='',offSdp=null;
-function dr(){ls.innerHTML='';l.forEach((x,i)=>{if(x.n.toLowerCase().includes(q.value.toLowerCase()))ls.innerHTML+='<div class="item'+(i==c?' act':'')+'" onclick="op('+i+')"><div class="av">'+x.n[0]+'</div><div><b>'+x.n+'</b><div style="font-size:12px;color:#8ea8c3">'+x.i+'</div></div></div>';});}dr();
-function ad(){if(nn.value&&ni.value){l.push({n:nn.value,i:ni.value});localStorage.setItem('l',JSON.stringify(l));nn.value=ni.value='';af.classList.remove('show');dr();op(l.length-1);}}
-function op(i){c=i;document.body.classList.add('op');mh.style.visibility=ib.style.visibility='visible';an.innerText=l[i].n+' ('+l[i].i+')';dr();dm();}
-function dl(){l.splice(c,1);localStorage.setItem('l',JSON.stringify(l));c=-1;mh.style.visibility=ib.style.visibility='hidden';ma.innerHTML='';dr();}
-function sv(k,t,s){(h[k]=h[k]||[]).push({t,s});localStorage.setItem('h',JSON.stringify(h));if(c>=0&&l[c].i==k)dm();}
-function dm(){ma.innerHTML='';(h[l[c].i]||[]).forEach(m=>ma.innerHTML+='<div class="m '+m.s+'">'+m.t+'</div>');ma.scrollTop=ma.scrollHeight;}
-function sm(){if(c>=0&&mi.value){sendSig(l[c].i,{tp:'msg',tx:mi.value});sv(l[c].i,mi.value,'me');mi.value='';}}
-function cp(){navigator.clipboard.writeText(id);alert('ID: '+id);}
-function bp(f){try{var x=new AudioContext,o=x.createOscillator();o.frequency.value=f;o.connect(x.destination);o.start();setTimeout(()=>o.stop(),300);}catch(e){}}
-function sr(v){clearInterval(rg);rg=setInterval(()=>bp(v?650:425),v?1e3:2e3);}
-async function sendSig(to,obj){obj.f=id;await fetch('https://ntfy.sh,{method:'POST',body:JSON.stringify(obj)});}
-function listen(){var es=new EventSource('https://ntfy.sh');es.onopen=()=>{dt.classList.add('on');st.innerText='Onlayn';};es.onerror=()=>{dt.classList.remove('on');st.innerText='Qayta ulanmoqda';};es.onmessage=e=>{try{var m=JSON.parse(e.data);if(!m.message)return;var d=JSON.parse(m.message);if(d.tp=='msg'){sv(d.f,d.tx,'th');bp(800);}if(d.tp=='offer'){remId=d.f;offSdp=d.sdp;var u=l.find(a=>a.i==remId);ct.innerText=u?u.n:remId;cs.innerText='Kiruvchi qongiroq...';ab.style.display='block';md.classList.add('show');sv(remId,'Kiruvchi qongiroq','th');sr(1);}if(d.tp=='answer'&&pc){clearInterval(rg);cs.innerText='Aloqada';pc.setRemoteDescription(new RTCSessionDescription(d.sdp));}if(d.tp=='cand'&&pc){pc.addIceCandidate(new RTCIceCandidate(d.c));}if(d.tp=='end'){en(1);}}catch(x){}};}
-function mkPc(to){pc=new RTCPeerConnection({iceServers:[{urls:'stun:https://google.com'}]});ls.getTracks().forEach(t=>pc.addTrack(t,ls));pc.onicecandidate=e=>{if(e.candidate)sendSig(to,{tp:'cand',c:e.candidate});};pc.ontrack=e=>{rv.srcObject=e.streams[0];if(e.streams[0].getVideoTracks().length)ca.style.display='none';};}
-function cl(){remId=l[c].i;navigator.mediaDevices.getUserMedia({audio:1}).then(async s=>{ls=s;ct.innerText=l[c].n;cs.innerText='Chaqirilmoqda...';ab.style.display='none';md.classList.add('show');sv(remId,'Chiquvchi qongiroq','me');sr(0);mkPc(remId);var o=await pc.createOffer();await pc.setLocalDescription(o);sendSig(remId,{tp:'offer',sdp:o});});}
-function an(){clearInterval(rg);navigator.mediaDevices.getUserMedia({audio:1}).then(async s=>{ls=s;ab.style.display='none';cs.innerText='Aloqada';mkPc(remId);await pc.setRemoteDescription(new RTCSessionDescription(offSdp));var a=await pc.createAnswer();await pc.setLocalDescription(a);sendSig(remId,{tp:'answer',sdp:a});});}
-async function tv(){if(!vo){var v=await navigator.mediaDevices.getUserMedia({video:1});var vt=v.getVideoTracks()[0];ls.addTrack(vt);lv.srcObject=ls;lv.style.display='block';vo=1;vb.style.background='#2b5278';pc.addTrack(vt,ls);var o=await pc.createOffer();await pc.setLocalDescription(o);sendSig(remId,{tp:'offer',sdp:o});}else{ls.getVideoTracks().forEach(t=>{t.stop();ls.removeTrack(t);});lv.style.display='none';vo=0;vb.style.background='#242f3d';}}
-function tm(){mo=!mo;ls.getAudioTracks()[0].enabled=mo;mb.style.background=mo?'#242f3d':'#ff3b30';}
-function en(noSig){clearInterval(rg);if(!noSig&&remId)sendSig(remId,{tp:'end'});if(pc)pc.close();pc=null;if(ls)ls.getTracks().forEach(t=>t.stop());md.classList.remove('show');rv.srcObject=null;lv.style.display='none';ca.style.display='block';vo=0;remId='';}
+var id = localStorage.getItem('oila_id');
+if (!id) {
+  id = String(Math.floor(100000 + Math.random() * 900000));
+  localStorage.setItem('oila_id', id);
+}
+document.getElementById('id').innerText = id;
+
+var l = JSON.parse(localStorage.getItem('oila_l') || '[]');
+var h = JSON.parse(localStorage.getItem('oila_h') || '{}');
+var c = -1, pc = null, ls = null, vo = false, mo = true, rg = null, remId = '', offSdp = null;
+
+function dr() {
+  var listEl = document.getElementById('ls');
+  var query = document.getElementById('q').value.toLowerCase();
+  listEl.innerHTML = '';
+  for (var i = 0; i < l.length; i++) {
+    if (l[i].n.toLowerCase().indexOf(query) !== -1) {
+      listEl.innerHTML += '<div class="item' + (i === c ? ' act' : '') + '" onclick="op(' + i + ')"><div class="av">' + l[i].n[0].toUpperCase() + '</div><div><b>' + l[i].n + '</b><div style="font-size:12px;color:#8ea8c3">' + l[i].i + '</div></div></div>';
+    }
+  }
+}
+dr();
+
+function ad() {
+  var nVal = document.getElementById('nn').value.trim();
+  var iVal = document.getElementById('ni').value.trim();
+  if (nVal && iVal) {
+    l.push({ n: nVal, i: iVal });
+    localStorage.setItem('oila_l', JSON.stringify(l));
+    document.getElementById('nn').value = '';
+    document.getElementById('ni').value = '';
+    document.getElementById('af').classList.remove('show');
+    dr();
+    op(l.length - 1);
+  }
+}
+
+function op(i) {
+  c = i;
+  document.body.classList.add('op');
+  document.getElementById('mh').style.visibility = 'visible';
+  document.getElementById('ib').style.visibility = 'visible';
+  document.getElementById('an').innerText = l[i].n + ' (' + l[i].i + ')';
+  dr();
+  dm();
+}
+
+function dl() {
+  l.splice(c, 1);
+  localStorage.setItem('oila_l', JSON.stringify(l));
+  c = -1;
+  document.getElementById('mh').style.visibility = 'hidden';
+  document.getElementById('ib').style.visibility = 'hidden';
+  document.getElementById('ma').innerHTML = '';
+  dr();
+}
+
+function sv(k, t, s) {
+  if (!h[k]) h[k] = [];
+  h[k].push({ t: t, s: s });
+  localStorage.setItem('oila_h', JSON.stringify(h));
+  if (c >= 0 && l[c].i === k) dm();
+}
+
+function dm() {
+  var ma = document.getElementById('ma');
+  ma.innerHTML = '';
+  var arr = h[l[c].i] || [];
+  for (var i = 0; i < arr.length; i++) {
+    ma.innerHTML += '<div class="m ' + arr[i].s + '">' + arr[i].t + '</div>';
+  }
+  ma.scrollTop = ma.scrollHeight;
+}
+
+function sm() {
+  var mi = document.getElementById('mi');
+  if (c >= 0 && mi.value.trim()) {
+    sendSig(l[c].i, { tp: 'msg', tx: mi.value.trim() });
+    sv(l[c].i, mi.value.trim(), 'me');
+    mi.value = '';
+  }
+}
+
+function cp() {
+  navigator.clipboard.writeText(id);
+  alert('Sizning ID kodingiz: ' + id);
+}
+
+function bp(f) {
+  try {
+    var x = new (window.AudioContext || window.webkitAudioContext)();
+    var o = x.createOscillator();
+    o.frequency.value = f;
+    o.connect(x.destination);
+    o.start();
+    setTimeout(function() { o.stop(); }, 300);
+  } catch (e) {}
+}
+
+function sr(v) {
+  clearInterval(rg);
+  rg = setInterval(function() { bp(v ? 650 : 425); }, v ? 1000 : 2000);
+}
+
+function sendSig(to, obj) {
+  obj.f = id;
+  fetch('https://ntfy.sh' + to, {
+    method: 'POST',
+    body: JSON.stringify(obj)
+  });
+}
+
+function listen() {
+  var es = new EventSource('https://ntfy.sh' + id + '/sse');
+  es.onopen = function() {
+    document.getElementById('dt').classList.add('on');
+    document.getElementById('st').innerText = 'Onlayn';
+  };
+  es.onerror = function() {
+    document.getElementById('dt').classList.remove('on');
+    document.getElementById('st').innerText = 'Qayta ulanmoqda...';
+  };
+  es.onmessage = function(e) {
+    try {
+      var m = JSON.parse(e.data);
+      if (!m.message) return;
+      var d = JSON.parse(m.message);
+      if (d.tp === 'msg') {
+        sv(d.f, d.tx, 'th');
+        bp(800);
+      }
+      if (d.tp === 'offer') {
+        remId = d.f;
+        offSdp = d.sdp;
+        var u = l.find(function(a) { return a.i === remId; });
+        document.getElementById('ct').innerText = u ? u.n : remId;
+        document.getElementById('cs').innerText = 'Kiruvchi qongiroq...';
+        document.getElementById('ab').style.display = 'block';
+        document.getElementById('md').classList.add('show');
+        sv(remId, 'Kiruvchi qongiroq', 'th');
+        sr(1);
+      }
+      if (d.tp === 'answer' && pc) {
+        clearInterval(rg);
+        document.getElementById('cs').innerText = 'Aloqada';
+        pc.setRemoteDescription(new RTCSessionDescription(d.sdp));
+      }
+      if (d.tp === 'cand' && pc) {
+        pc.addIceCandidate(new RTCIceCandidate(d.c));
+      }
+      if (d.tp === 'end') {
+        en(true);
+      }
+    } catch (x) {}
+  };
+}
+
+function mkPc(to) {
+  pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:https://google.com' }] });
+  ls.getTracks().forEach(function(t) { pc.addTrack(t, ls); });
+  pc.onicecandidate = function(e) {
+    if (e.candidate) sendSig(to, { tp: 'cand', c: e.candidate });
+  };
+  pc.ontrack = function(e) {
+    document.getElementById('rv').srcObject = e.streams[0];
+    if (e.streams[0].getVideoTracks().length > 0) {
+      document.getElementById('ca').style.display = 'none';
+    }
+  };
+}
+
+function cl() {
+  remId = l[c].i;
+  navigator.mediaDevices.getUserMedia({ audio: true, video: false }).then(function(s) {
+    ls = s;
+    document.getElementById('ct').innerText = l[c].n;
+    document.getElementById('cs').innerText = 'Chaqirilmoqda...';
+document.getElementById('ab').style.display = 'none';
+document.getElementById('md').classList.add('show');
+sv(remId, 'Chiquvchi qongiroq', 'me');
+sr(0);
+mkPc(remId);
+pc.createOffer().then(function(o) {
+return pc.setLocalDescription(o).then(function() {
+sendSig(remId, { tp: 'offer', sdp: o });
+});
+});
+}).catch(function() { alert('Mikrofonga ruxsat bering!'); });
+}
+function an() {
+clearInterval(rg);
+navigator.mediaDevices.getUserMedia({ audio: true, video: false }).then(function(s) {
+ls = s;
+document.getElementById('ab').style.display = 'none';
+document.getElementById('cs').innerText = 'Aloqada';
+mkPc(remId);
+pc.setRemoteDescription(new RTCSessionDescription(offSdp)).then(function() {
+return pc.createAnswer();
+}).then(function(a) {
+return pc.setLocalDescription(a).then(function() {
+sendSig(remId, { tp: 'answer', sdp: a });
+});
+});
+}).catch(function() { alert('Mikrofonga ruxsat bering!'); });
+}
+function tv() {
+if (!vo) {
+navigator.mediaDevices.getUserMedia({ video: true }).then(function(v) {
+var vt = v.getVideoTracks()[0];
+ls.addTrack(vt);
+var lv = document.getElementById('lv');
+lv.srcObject = ls;
+lv.style.display = 'block';
+vo = true;
+document.getElementById('vb').style.background = '#2b5278';
+pc.addTrack(vt, ls);
+pc.createOffer().then(function(o) {
+return pc.setLocalDescription(o).then(function() {
+sendSig(remId, { tp: 'offer', sdp: o });
+});
+});
+}).catch(function() { alert('Kamera xatosi!'); });
+} else {
+ls.getVideoTracks().forEach(function(t) { t.stop(); ls.removeTrack(t); });
+document.getElementById('lv').style.display = 'none';
+vo = false;
+document.getElementById('vb').style.background = '#242f3d';
+}
+}
+function tm() {
+mo = !mo;
+ls.getAudioTracks()[0].enabled = mo;
+document.getElementById('mb').style.background = mo ? '#242f3d' : '#ff3b30';
+}
+function en(noSig) {
+clearInterval(rg);
+if (!noSig && remId) sendSig(remId, { tp: 'end' });
+if (pc) pc.close();
+pc = null;
+if (ls) ls.getTracks().forEach(function(t) { t.stop(); });
+document.getElementById('md').classList.remove('show');
+document.getElementById('rv').srcObject = null;
+document.getElementById('lv').style.display = 'none';
+document.getElementById('ca').style.display = 'block';
+vo = false;
+remId = '';
+}
 listen();
-</script></body></html>
